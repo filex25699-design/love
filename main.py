@@ -59,7 +59,7 @@ def get_weather():
 
 def get_weather_tips(weather_str, temp_str):
     """根据天气和温度给一点简单的建议 (你可以自己扩展)"""
-    tips = "今天心情也要美美的哦~"
+    tips = "爱你哦，小佳佳"
     if "雨" in weather_str:
         tips = "出门记得带伞，别淋湿了☔️"
     elif int(temp_str.replace("°C", "")) < 10:
