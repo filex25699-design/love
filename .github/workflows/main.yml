@@ -26,7 +26,7 @@ jobs:
 
     - name: 安装依赖
       run: |
-        pip install -r requirements.txt
+        pip install  requests
 
     - name: 运行推送脚本
       run: |
