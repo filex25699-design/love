@@ -1,0 +1,33 @@
+name: 每日早安推送
+
+on:
+  schedule:
+    # 这里的写法是 cron 表达式
+    # ⚠️ GitHub 用的是 UTC 时间 (比北京时间慢8小时)
+    # 所以如果你想 北京时间 08:00 发送
+    # 这里就要写 00:00 (08 - 8 = 00)
+    - cron: '0 0 * * *'
+  
+  # 允许你手动点击按钮触发测试 (方便调试)
+  workflow_dispatch:
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 迁出代码
+      uses: actions/checkout@v3
+
+    - name: 设置 Python 环境
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+
+    - name: 安装依赖
+      run: |
+        pip install -r requirements.txt
+
+    - name: 运行推送脚本
+      run: |
+        python main.py
